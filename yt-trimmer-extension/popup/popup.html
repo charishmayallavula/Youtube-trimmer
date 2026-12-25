@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YT Trimmer</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img src="../icons/icon48.png" alt="YT Trimmer logo" class="brand-icon" />
+      <div>
+        <h1>YT Trimmer</h1>
+        <p class="subtitle">Video Clip &amp; Range Cutter</p>
+      </div>
+    </div>
+    <span class="version-pill">v1.0</span>
+  </header>
+
+  <main class="content">
+    <!-- Primary action: opens full Studio tab so file picker never closes the popup -->
+    <section class="hero-card">
+      <h2>Upload &amp; Trim Any Video</h2>
+      <p>Pick a local video file, choose exact start &amp; end times on a visual timeline, and download just that trimmed clip. 100% private &amp; offline.</p>
+      <div class="hero-actions">
+        <button id="openStudioUpload" class="btn btn-primary btn-full">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          Upload Video &amp; Trim
+        </button>
+        <button id="openDownloadsBtn" class="btn btn-secondary btn-full">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          My Downloaded Videos
+          <span id="popupDownloadsBadge" class="badge-pill hidden">0</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Active YouTube Tab Card (hidden unless on a YouTube video page) -->
+    <section id="ytActiveCard" class="card yt-card hidden">
+      <div class="card-label">
+        <span class="dot"></span>
+        ACTIVE YOUTUBE TAB
+      </div>
+      <div class="yt-preview">
+        <img id="ytThumb" src="" alt="YouTube thumbnail" class="yt-thumb" />
+        <div class="yt-meta">
+          <div id="ytTitle" class="yt-title">Loading video…</div>
+          <div id="ytTimeMeta" class="yt-time">--:-- / --:--</div>
+        </div>
+      </div>
+      <div class="yt-actions">
+        <button id="openStudioCurrentYt" class="btn btn-secondary btn-sm">Clip in Studio</button>
+        <button id="loopQuickBtn" class="btn btn-ghost btn-sm">Jump &amp; Loop</button>
+      </div>
+    </section>
+
+    <!-- Paste any YouTube link -->
+    <section class="card">
+      <label for="ytUrlInput" class="card-label">PASTE YOUTUBE LINK</label>
+      <div class="input-row">
+        <input
+          id="ytUrlInput"
+          type="text"
+          placeholder="https://youtube.com/watch?v=..."
+          autocomplete="off"
+        />
+        <button id="openStudioYtUrl" class="btn btn-secondary btn-sm">Clip</button>
+      </div>
+      <p id="ytUrlError" class="inline-error hidden"></p>
+    </section>
+
+    <!-- Recent Clips -->
+    <section class="card history-card">
+      <div class="history-header">
+        <span class="card-label">RECENT TRIMS</span>
+        <button id="clearHistoryBtn" class="link-btn hidden">Clear</button>
+      </div>
+      <ul id="historyList" class="history-list"></ul>
+      <p id="historyEmpty" class="empty-note">No trimmed clips yet. Open Studio to create your first clip.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Processed locally in your browser</span>
+    <span class="sep">•</span>
+    <span>No server upload</span>
+  </footer>
+
+  <script src="../utils/time.js"></script>
+  <script src="../utils/downloads-db.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
